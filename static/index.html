@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123B33">
+  <meta name="description" content="Orientación sobre picaduras de insectos, arácnidos y mordeduras de animales presentes en Chile.">
+  <title>Rastreo de Picaduras</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Picaduras">
+  <link rel="stylesheet" href="app.css">
+  <script src="avatares.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<aside class="escritorio" aria-hidden="true">
+  <div class="escritorio__marca"><img src="icono.svg" alt="" width="44" height="44"><span>Rastreo de Picaduras</span></div>
+  <p class="escritorio__titulo">Saber qué te picó te ayuda a actuar a tiempo.</p>
+  <ul class="escritorio__lista">
+    <li>Basado en las guías del Ministerio de Salud de Chile.</li>
+    <li>No pide tu nombre y borra tus fotos a las 72 horas.</li>
+    <li>Siempre te deriva a un profesional de salud.</li>
+  </ul>
+  <p class="escritorio__pie">Funciona mejor en el teléfono: ábrela ahí e instálala en tu pantalla de inicio.</p>
+</aside>
+<div class="app">
+
+  <header class="barra" id="barra" hidden>
+    <button class="barra__guia" id="btn-cambiar-guia" type="button" aria-label="Cambiar de guía">
+      <span class="av-caja av-caja--sm" data-guia-avatar></span>
+    </button>
+    <div class="barra__texto">
+      <p class="barra__nombre">Rastreo de Picaduras</p>
+      <p class="barra__sub">Orientación, no diagnóstico</p>
+    </div>
+    <a class="btn-131" href="tel:131"><span data-icono="telefono"></span>131</a>
+  </header>
+
+  <main>
+    <!-- ============ Elige a tu guía ============ -->
+    <section id="p-guia" class="pantalla" hidden aria-labelledby="t-guia">
+      <p class="sobretitulo">Rastreo de Picaduras</p>
+      <h1 id="t-guia" class="titulo">Elige a tu guía</h1>
+      <p class="bajada">Te acompañará en cada paso. Puedes cambiarlo cuando quieras.</p>
+
+      <div class="tarjeta-propia" id="tarjeta-propia">
+        <span class="av-caja av-caja--md" id="propia-avatar"></span>
+        <div class="tarjeta-propia__texto">
+          <p class="tarjeta-propia__nombre"><span id="propia-nombre"></span>, tu avatar</p>
+          <p class="tarjeta-propia__sub">Diséñalo a tu gusto: piel, pelo y accesorios.</p>
+          <div class="tarjeta-propia__acciones">
+            <button class="btn btn--chico btn--primario" id="btn-elegir-propia" type="button" aria-pressed="false">Elegir</button>
+            <button class="btn btn--chico btn--borde" id="btn-editar-avatar" type="button"><span data-icono="lapiz"></span>Editar</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="grupos-guias"></div>
+
+      <p class="nota">Todos los guías dan la misma recomendación: solo cambia quién te la cuenta.</p>
+      <button class="btn btn--primario btn--ancho" id="btn-seguir-guia" type="button"><span data-icono="flecha"></span><span id="txt-seguir-guia">Seguir</span></button>
+      <div class="alerta-131"><span data-icono="alerta"></span><p><b>¿Te cuesta respirar o se hincha tu cara?</b> No uses la app.</p><a href="tel:131">Llamar al 131</a></div>
+    </section>
+
+    <!-- ============ Crea tu avatar ============ -->
+    <section id="p-avatar" class="pantalla" hidden aria-labelledby="t-avatar">
+      <div class="fila-titulo">
+        <button class="btn-icono" id="btn-avatar-volver" type="button" aria-label="Volver"><span data-icono="flecha" class="girar"></span></button>
+        <h1 id="t-avatar" class="titulo titulo--md">Crea tu avatar</h1>
+      </div>
+      <div class="avatar-vista">
+        <span class="av-caja av-caja--xl" id="avatar-preview"></span>
+        <p class="avatar-saludo">¡Hola! Soy <span id="avatar-nombre-vista"></span></p>
+        <button class="btn btn--amarillo btn--chico" id="btn-azar" type="button"><span data-icono="enfoque"></span>Sorpréndeme</button>
+      </div>
+      <div class="campo">
+        <label for="avatar-nombre" class="campo__titulo">Nombre</label>
+        <input id="avatar-nombre" type="text" maxlength="14" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="campo"><p class="campo__titulo" id="lbl-piel">Tono de piel</p><div class="muestras" data-opcion="piel" role="group" aria-labelledby="lbl-piel"></div></div>
+      <div class="campo"><p class="campo__titulo" id="lbl-pelo">Pelo</p><div class="chips" data-opcion="pelo" role="group" aria-labelledby="lbl-pelo"></div></div>
+      <div class="campo"><p class="campo__titulo" id="lbl-colorpelo">Color de pelo</p><div class="muestras" data-opcion="colorPelo" role="group" aria-labelledby="lbl-colorpelo"></div></div>
+      <div class="campo"><p class="campo__titulo" id="lbl-acc">Accesorio</p><div class="chips" data-opcion="acc" role="group" aria-labelledby="lbl-acc"></div></div>
+      <div class="campo"><p class="campo__titulo" id="lbl-ropa">Polera</p><div class="muestras" data-opcion="ropa" role="group" aria-labelledby="lbl-ropa"></div></div>
+      <button class="btn btn--primario btn--ancho" id="btn-avatar-listo" type="button"><span data-icono="check"></span>Listo, usar este avatar</button>
+    </section>
+
+    <!-- ============ Inicio: consentimiento y foto ============ -->
+    <section id="p-inicio" class="pantalla" hidden aria-labelledby="t-inicio">
+      <div class="portada">
+        <div class="portada__cabeza">
+          <div class="portada__guia"><span class="av-caja av-caja--lg" data-guia-avatar></span></div>
+          <p class="portada__hola">Hola, soy <span data-guia-nombre></span>.<br><span class="portada__sub">Te acompaño paso a paso.</span></p>
+        </div>
+        <h1 id="t-inicio" class="portada__titulo">¿Qué te picó? Veamos juntos qué tan urgente es.</h1>
+        <p class="portada__bajada">Te oriento con picaduras y mordeduras de bichos y animales de Chile, con especial cuidado en la araña de rincón.</p>
+        <div class="portada__acciones">
+          <a class="btn btn--ambar btn--ancho" href="#paso-permiso"><span data-icono="camara"></span>Revisar una picadura</a>
+          <button class="btn btn--fantasma btn--ancho" id="btn-ir-identificar" type="button"><span data-icono="lupa"></span>Identificar un animal</button>
+        </div>
+      </div>
+
+      <a class="franja-131" href="tel:131">
+        <span class="franja-131__ic" data-icono="alerta"></span>
+        <span class="franja-131__texto"><b>¿Te cuesta respirar o se hincha tu cara?</b> No uses la app: llama al 131.</span>
+        <span class="franja-131__llamar" data-icono="telefono"></span>
+      </a>
+
+      <div class="aviso-seguimiento" id="banner-seguimiento" hidden>
+        <span class="aviso-seguimiento__ic" data-icono="comparar"></span>
+        <div>
+          <p class="aviso-seguimiento__titulo">Tienes una lesión en seguimiento</p>
+          <p class="aviso-seguimiento__texto" id="banner-seguimiento-texto"></p>
+          <div class="aviso-seguimiento__acciones">
+            <button class="btn btn--primario btn--chico" id="btn-banner-seguir" type="button">Agregar foto de seguimiento</button>
+            <button class="btn btn--texto btn--chico" id="btn-banner-olvidar" type="button">Olvidar</button>
+          </div>
+        </div>
+      </div>
+      <div class="reviso">
+        <h2 class="subtitulo">Lo que reviso</h2>
+        <ul class="tira-bichos" id="tira-bichos"></ul>
+      </div>
+
+      <div class="chat">
+        <div class="burbuja burbuja--plan" id="burbuja-plan" hidden>
+          <p class="burbuja__titulo" id="burbuja-plan-titulo">Plan con IA</p>
+          <p class="burbuja__texto" id="burbuja-plan-texto"></p>
+          <button class="btn btn--borde btn--chico" type="button" data-ir-plan><span data-icono="escudo"></span><span id="burbuja-plan-boton">Ver Plan con IA</span></button>
+        </div>
+      </div>
+
+      <div class="paso" id="paso-permiso">
+        <p class="paso__num" aria-hidden="true">1</p>
+        <h2 class="paso__titulo">Tu permiso</h2>
+        <form class="burbuja burbuja--form" id="form-consentimiento">
+          <p class="burbuja__titulo">Las tres primeras son obligatorias.</p>
+          <label class="check"><input type="checkbox" required data-obligatorio><span>Entiendo que es una <b>orientación, no un diagnóstico</b>, y que debo consultar a un profesional de salud.</span></label>
+          <label class="check"><input type="checkbox" required data-obligatorio><span>Autorizo el uso de mis síntomas y, si las envío, mis fotos (datos sensibles de salud) <b>solo para esta orientación</b>. Se borran solos en <span data-retencion>72</span> horas, o antes si lo pido.</span></label>
+          <label class="check"><input type="checkbox" required data-obligatorio><span>Soy mayor de 18 años, o soy madre, padre o tutor de la persona afectada.</span></label>
+          <div class="check-ia">
+            <label class="check"><input type="checkbox" id="consentimiento-ia"><span><b>Opcional, recomendado:</b> autorizo que una inteligencia artificial analice mis fotos. Para eso se envían a un proveedor en Estados Unidos, sin datos que me identifiquen.</span></label>
+            <p class="check-ia__nota">Si no lo marcas, no enviaremos tus fotos y te orientaré solo con tus respuestas, de forma más prudente.</p>
+            <p class="check-ia__nota aviso-gratis" id="nota-plan-ia" hidden>El análisis de fotos con IA es parte del <b>Plan con IA</b> (<span data-precio-plan></span> al mes). Sin plan, igual te oriento gratis con tus respuestas. <button class="enlace-boton" type="button" data-ir-plan>Ver Plan con IA</button></p>
+          </div>
+          <p class="enlaces-legales"><a class="enlace-chico" href="privacidad.html" target="_blank" rel="noopener">Privacidad</a><a class="enlace-chico" href="terminos.html" target="_blank" rel="noopener">Términos</a><a class="enlace-chico" href="como-funciona.html" target="_blank" rel="noopener">Cómo funciona</a></p>
+        </form>
+      </div>
+
+      <div class="paso">
+        <p class="paso__num" aria-hidden="true">2</p>
+        <h2 class="paso__titulo">La foto de la lesión</h2>
+        <div class="burbuja" id="b-consejos-foto">Sale mejor así:
+          <ul class="consejos">
+            <li><span class="consejos__ic" data-icono="sol"></span>Con luz natural, sin flash</li>
+            <li><span class="consejos__ic" data-icono="enfoque"></span>Una de cerca y otra a un palmo</li>
+            <li><span class="consejos__ic" data-icono="regla"></span>Con una moneda al lado para ver el tamaño</li>
+            <li><span class="consejos__ic" data-icono="frasco"></span>Si atrapaste al bicho, fotografíalo en un frasco</li>
+          </ul>
+          <p class="burbuja__pie">No fotografíes zonas íntimas ni rostros completos. No manipules murciélagos ni culebras.</p>
+        </div>
+
+      <ul id="miniaturas" class="miniaturas" aria-live="polite"></ul>
+      <p id="error-foto" class="error" role="alert" hidden></p>
+      <p id="aviso-permiso" class="nota nota--centro">Marca las tres casillas obligatorias para continuar.</p>
+      <div class="acciones-foto">
+        <label class="btn btn--primario btn--ancho is-disabled" id="lbl-camara">
+          <span data-icono="camara"></span>Sacar foto de la lesión
+          <input id="input-camara" type="file" accept="image/*" capture="environment" class="oculto" disabled>
+        </label>
+        <label class="btn btn--borde btn--ancho is-disabled" id="lbl-galeria">
+          <span data-icono="galeria"></span>Elegir de la galería
+          <input id="input-galeria" type="file" accept="image/jpeg,image/png,image/webp" multiple class="oculto" disabled>
+        </label>
+        <button class="btn btn--primario btn--ancho" id="btn-subir" type="button" hidden><span data-icono="flecha"></span><span id="txt-subir">Continuar</span></button>
+        <button class="btn btn--primario btn--ancho" id="btn-sin-fotos" type="button" hidden><span data-icono="flecha"></span>Continuar solo con mis respuestas</button>
+      </div>
+      </div>
+    </section>
+
+    <!-- ============ Síntomas ============ -->
+    <section id="p-sintomas" class="pantalla" hidden aria-labelledby="t-sintomas">
+      <h1 id="t-sintomas" class="oculto-visual">Síntomas</h1>
+      <div class="chat">
+        <div class="burbuja-usuario">
+          <div class="burbuja-usuario__fotos" id="fotos-enviadas"></div>
+          <p class="burbuja-usuario__pie" id="pie-fotos"><span data-icono="check"></span>Fotos enviadas sin ubicación ni metadatos</p>
+          <button class="enlace-chico" id="btn-cambiar-fotos" type="button">Cambiar fotos</button>
+        </div>
+
+        <div class="burbuja">¡Gracias! Ahora cuéntame: <b>¿viste qué te picó o mordió?</b></div>
+        <div class="grilla-bichos" id="grilla-bichos" role="group" aria-label="¿Qué te picó o mordió?"></div>
+        <div class="campo campo--compacto">
+          <label for="animal-otro" class="campo__titulo campo__titulo--chico">¿Fue otro? Elígelo de la lista</label>
+          <select id="animal-otro"></select>
+        </div>
+
+        <div class="burbuja" id="b-tiempo">¿Hace cuánto apareció?</div>
+        <div class="chips" data-unico="tiempo_desde" role="group" aria-labelledby="b-tiempo"></div>
+
+        <div class="burbuja" id="b-zona">¿En qué parte del cuerpo?</div>
+        <div class="chips" data-unico="zona" role="group" aria-labelledby="b-zona"></div>
+
+        <div class="burbuja" id="b-local">¿Qué notas en la zona? Marca todo lo que veas.</div>
+        <div class="chips" data-multiple="local" role="group" aria-labelledby="b-local"></div>
+
+        <div class="burbuja" id="b-dolor">¿Cuánto duele?</div>
+        <div class="chips" data-unico="dolor" role="group" aria-labelledby="b-dolor"></div>
+        <div class="chips"><button class="chip" type="button" data-toggle="dolor_aumenta" aria-pressed="false">El dolor va en aumento</button></div>
+
+        <div class="burbuja" id="b-general">¿Y en el resto del cuerpo?</div>
+        <div class="chips" data-multiple="general" role="group" aria-labelledby="b-general"></div>
+        <div class="burbuja burbuja--alerta" id="alerta-emergencia" hidden role="alert">
+          <b>Esto puede ser una emergencia.</b> No esperes el resultado: <a href="tel:131">llama al 131 ahora</a>.
+        </div>
+
+        <div class="burbuja" id="b-cantidad">¿Cuántas lesiones tienes?</div>
+        <div class="chips" data-unico="cantidad" role="group" aria-labelledby="b-cantidad"></div>
+
+        <div class="burbuja" id="b-edad">¿Qué edad tiene la persona afectada?</div>
+        <div class="chips" data-unico="edad" role="group" aria-labelledby="b-edad"></div>
+        <div class="chips"><button class="chip" type="button" data-toggle="embarazo" aria-pressed="false">Está embarazada</button></div>
+
+        <div class="burbuja">Por último, ¿dónde ocurrió? Me ayuda a saber qué bichos hay en la zona.</div>
+        <div class="campo campo--compacto">
+          <label for="region" class="oculto-visual">Región</label>
+          <select id="region"></select>
+        </div>
+        <div class="campo campo--compacto">
+          <label for="notas" class="campo__titulo campo__titulo--chico">¿Algo más que quieras contarme? (opcional)</label>
+          <textarea id="notas" maxlength="300" rows="3" placeholder="Ej.: me desperté con la mancha; estaba ordenando la bodega."></textarea>
+        </div>
+      </div>
+      <p id="error-sintomas" class="error" role="alert" hidden></p>
+      <button class="btn btn--primario btn--ancho" id="btn-analizar" type="button"><span data-icono="flecha"></span>Ver mi recomendación</button>
+    </section>
+
+    <!-- ============ Seguimiento ============ -->
+    <section id="p-seguimiento" class="pantalla" hidden aria-labelledby="t-seg">
+      <p class="sobretitulo">Seguimiento</p>
+      <h1 id="t-seg" class="titulo titulo--md">¿Cómo sigue tu lesión?</h1>
+      <p class="bajada" id="seg-horas"></p>
+      <div class="chat">
+        <div class="burbuja" id="seg-antes-burbuja">Así se veía en tu primera revisión:
+          <div class="fotos-antes" id="seg-antes"></div>
+        </div>
+        <div class="burbuja" id="seg-consejo"></div>
+      </div>
+      <ul id="seg-miniaturas" class="miniaturas" aria-live="polite"></ul>
+      <div class="acciones-foto" id="seg-acciones-foto">
+        <label class="btn btn--primario btn--ancho" id="seg-lbl-camara">
+          <span data-icono="camara"></span>Sacar foto nueva
+          <input id="seg-input-camara" type="file" accept="image/*" capture="environment" class="oculto">
+        </label>
+        <label class="btn btn--borde btn--ancho">
+          <span data-icono="galeria"></span>Elegir de la galería
+          <input id="seg-input-galeria" type="file" accept="image/jpeg,image/png,image/webp" multiple class="oculto">
+        </label>
+      </div>
+      <div class="chat chat--espacio">
+        <div class="burbuja" id="b-seg-como">¿Cómo ves la lesión comparada con antes?</div>
+        <div class="chips" data-seg-unico="como_la_ve" role="group" aria-labelledby="b-seg-como"></div>
+        <div class="burbuja" id="b-seg-marca">¿La zona roja pasó la marca de lápiz que hiciste?</div>
+        <div class="chips" data-seg-unico="paso_marca" role="group" aria-labelledby="b-seg-marca"></div>
+        <div class="burbuja" id="b-seg-sint">¿Qué notas ahora? Marca todo lo que corresponda.</div>
+        <div class="chips" id="seg-sintomas" role="group" aria-labelledby="b-seg-sint"></div>
+        <div class="burbuja burbuja--alerta" id="seg-alerta-emergencia" hidden role="alert">
+          <b>Esto puede ser una emergencia.</b> No esperes: <a href="tel:131">llama al 131 ahora</a>.
+        </div>
+      </div>
+      <p id="error-seg" class="error" role="alert" hidden></p>
+      <div class="acciones-final">
+        <button class="btn btn--primario btn--ancho" id="btn-comparar" type="button"><span data-icono="comparar"></span>Comparar y ver recomendación</button>
+        <button class="btn btn--texto btn--ancho" id="btn-seg-volver" type="button">Volver</button>
+      </div>
+    </section>
+
+    <!-- ============ Analizando ============ -->
+    <section id="p-analizando" class="pantalla pantalla--centro" hidden aria-live="polite">
+      <span class="av-caja av-caja--lg flotar" data-guia-avatar></span>
+      <h1 class="titulo titulo--md">Estoy revisando tu foto con detalle</h1>
+      <p class="bajada" id="txt-analizando">Busco las señales de la araña de rincón.</p>
+      <div class="puntos" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="nota">Si mientras esperas te cuesta respirar, <a href="tel:131">llama al 131</a>.</p>
+    </section>
+
+    <!-- ============ Identificar un animal ============ -->
+    <section id="p-identificar" class="pantalla" hidden aria-labelledby="t-identificar">
+      <button class="btn btn--texto btn--chico volver" id="btn-ident-volver" type="button"><span data-icono="flecha" class="girar"></span>Volver</button>
+      <div class="hero">
+        <span class="av-caja av-caja--md" data-guia-avatar></span>
+        <h1 id="t-identificar" class="titulo titulo--md">¿Qué bicho es?</h1>
+      </div>
+      <div class="chat">
+        <div class="burbuja">Sácale una foto a una araña o un insecto y te digo qué podría ser, qué tan peligroso es y cómo prevenir accidentes.
+          <ul class="consejos">
+            <li><span class="consejos__ic" data-icono="escudo"></span><span><b>No lo toques</b> ni acerques la mano para la foto</span></li>
+            <li><span class="consejos__ic" data-icono="sol"></span>Con buena luz y que se vea completo</li>
+            <li><span class="consejos__ic" data-icono="enfoque"></span>Desde arriba, lo más nítido posible (usa el zoom)</li>
+            <li><span class="consejos__ic" data-icono="frasco"></span>Si ya está en un frasco cerrado, fotografíalo a través del vidrio</li>
+          </ul>
+        </div>
+        <div class="burbuja burbuja--alerta">Si el animal ya picó o mordió a alguien, revisa la lesión con «Revisar una picadura». Si hay dificultad para respirar, <a href="tel:131">llama al 131</a>.</div>
+        <form class="burbuja burbuja--form" id="form-ident">
+          <label class="check"><input type="checkbox" id="consentimiento-ident"><span>Autorizo que esta foto se envíe a la inteligencia artificial de <b id="ident-proveedor">un proveedor en Estados Unidos</b> para identificar al animal. Rastreo de Picaduras <b>no guarda la foto</b> ni la asocia a ningún dato mío.</span></label>
+          <p class="check-ia__nota aviso-gratis" id="ident-aviso-gratis" hidden>Uso el nivel gratuito de Google: Google puede usar la foto para mejorar sus productos y puede ser revisada por personas. <b>Fotografía solo al animal</b>, sin personas, documentos ni datos tuyos.</p>
+          <p class="enlaces-legales"><a class="enlace-chico" href="privacidad.html#identificar" target="_blank" rel="noopener">Cómo se trata esta foto</a></p>
+        </form>
+      </div>
+      <p id="error-ident" class="error" role="alert" hidden></p>
+      <p id="aviso-ident" class="nota nota--centro">Marca la autorización para usar la cámara. Las fichas se pueden ver sin foto.</p>
+      <p id="ident-no-disponible" class="aviso-suave" hidden>La identificación con foto no está activa por ahora. Puedes buscar el animal en las fichas de abajo.</p>
+      <div class="acciones-foto">
+        <label class="btn btn--primario btn--ancho is-disabled" id="lbl-ident-camara">
+          <span data-icono="camara"></span>Sacar foto del animal
+          <input id="input-ident-camara" type="file" accept="image/*" capture="environment" class="oculto" disabled>
+        </label>
+        <label class="btn btn--borde btn--ancho is-disabled" id="lbl-ident-galeria">
+          <span data-icono="galeria"></span>Elegir de la galería
+          <input id="input-ident-galeria" type="file" accept="image/jpeg,image/png,image/webp" class="oculto" disabled>
+        </label>
+      </div>
+      <h2 class="subtitulo subtitulo--fuera">O búscalo en las fichas</h2>
+      <ul class="fichas" id="lista-especies" aria-label="Fichas de arañas e insectos de Chile"></ul>
+    </section>
+
+    <!-- ============ Ficha / resultado de identificación ============ -->
+    <section id="p-especie" class="pantalla" hidden aria-labelledby="esp-titulo">
+      <button class="btn btn--texto btn--chico volver" id="btn-esp-volver" type="button"><span data-icono="flecha" class="girar"></span>Volver</button>
+      <div class="chat" id="esp-foto-bloque" hidden>
+        <div class="burbuja-usuario">
+          <div class="burbuja-usuario__fotos"><img id="esp-foto" alt="Foto que enviaste"></div>
+          <p class="burbuja-usuario__pie"><span data-icono="check"></span>Foto analizada, no se guardó</p>
+        </div>
+      </div>
+      <div class="especie" id="esp-cabecera">
+        <span class="av-caja av-caja--nivel" id="esp-dibujo"></span>
+        <div class="especie__texto">
+          <p class="especie__etiqueta" id="esp-etiqueta">Ficha</p>
+          <h1 class="especie__titulo" id="esp-titulo"></h1>
+          <p class="especie__cientifico" id="esp-cientifico"></p>
+          <span class="peligro" id="esp-peligro"></span>
+        </div>
+      </div>
+      <div id="esp-alertas"></div>
+      <div class="chat chat--espacio">
+        <div class="burbuja" id="esp-mensaje"></div>
+        <div class="burbuja burbuja--suave" id="esp-consejo-foto" hidden></div>
+      </div>
+      <div class="acciones-col" id="esp-acciones-plan" hidden>
+        <button class="btn btn--primario btn--ancho" type="button" data-ir-plan><span data-icono="escudo"></span>Ver Plan con IA</button>
+      </div>
+      <div class="acciones-col" id="esp-acciones-lesion" hidden>
+        <button class="btn btn--primario btn--ancho" type="button" data-ir-picadura><span data-icono="camara"></span>Revisar una picadura</button>
+      </div>
+      <div class="tarjeta tarjeta--col" id="esp-bloque-prob" hidden>
+        <h2 class="subtitulo">Qué tan seguro estoy</h2>
+        <div class="medidor" id="esp-medidor" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="mini" id="esp-prob"></p>
+      </div>
+      <div class="tarjeta tarjeta--col" id="esp-bloque-rasgos" hidden>
+        <h2 class="subtitulo">Lo que vi en tu foto</h2>
+        <ul class="lista" id="esp-rasgos"></ul>
+      </div>
+      <div class="tarjeta tarjeta--col" id="esp-bloque-otras" hidden>
+        <h2 class="subtitulo">También podría ser</h2>
+        <ul class="otras" id="esp-otras"></ul>
+      </div>
+      <div id="esp-ficha">
+        <div class="tarjeta tarjeta--col" id="esp-bloque-resumen">
+          <h2 class="subtitulo">En pocas palabras</h2>
+          <p class="texto-chico" id="esp-resumen"></p>
+        </div>
+        <div class="tarjeta tarjeta--col" id="esp-bloque-reconocer">
+          <h2 class="subtitulo">Cómo reconocerla</h2>
+          <ul class="lista" id="esp-reconocer"></ul>
+        </div>
+        <div class="tarjeta tarjeta--col" id="esp-bloque-donde">
+          <h2 class="subtitulo">Dónde vive</h2>
+          <p class="texto-chico" id="esp-donde"></p>
+        </div>
+        <h2 class="subtitulo subtitulo--fuera">Si la encuentras</h2>
+        <ul class="misiones" id="esp-encuentras"></ul>
+        <div class="tarjeta tarjeta--col tarjeta--pica">
+          <h2 class="subtitulo">Si te pica o muerde</h2>
+          <p class="texto-chico" id="esp-pica"></p>
+          <button class="btn btn--borde btn--ancho" type="button" data-ir-picadura><span data-icono="camara"></span>Revisar una picadura</button>
+        </div>
+        <div class="tarjeta tarjeta--col" id="esp-bloque-prevencion">
+          <h2 class="subtitulo">Para prevenir</h2>
+          <ul class="lista" id="esp-prevencion"></ul>
+        </div>
+        <div class="tarjeta tarjeta--col fuentes" id="esp-bloque-fuentes" hidden>
+          <h2 class="subtitulo">Basado en</h2>
+          <ul class="lista" id="esp-fuentes"></ul>
+        </div>
+      </div>
+      <p class="legal" id="esp-aviso"></p>
+      <div class="acciones-final">
+        <button class="btn btn--primario btn--ancho" id="btn-esp-otra" type="button"><span data-icono="lupa"></span>Identificar otro animal</button>
+        <button class="btn btn--texto btn--ancho" id="btn-esp-inicio" type="button">Volver al inicio</button>
+      </div>
+    </section>
+
+    <!-- ============ Plan con IA ============ -->
+    <section id="p-plan" class="pantalla" hidden aria-labelledby="t-plan">
+      <button class="btn btn--texto btn--chico volver" id="btn-plan-volver" type="button"><span data-icono="flecha" class="girar"></span>Volver</button>
+      <div class="hero">
+        <span class="av-caja av-caja--md" data-guia-avatar></span>
+        <h1 id="t-plan" class="titulo titulo--md">Plan con IA</h1>
+      </div>
+      <p class="aviso-prueba" id="plan-modo-prueba" hidden>Modo prueba: los pagos son simulados y no se cobra nada.</p>
+      <div class="tarjeta tarjeta--col plan-precio">
+        <p class="plan-precio__monto"><span data-precio-plan></span><small> al mes</small></p>
+        <p class="mini">Hasta <span id="plan-limite"></span> análisis con IA por periodo de <span id="plan-dias"></span> días. Puedes cancelar cuando quieras.</p>
+      </div>
+      <div class="tarjeta tarjeta--col">
+        <h2 class="subtitulo">Qué incluye</h2>
+        <ul class="lista">
+          <li>Revisión de tus fotos con IA, buscando las señales de la araña de rincón.</li>
+          <li>Comparación de la foto nueva con la primera en los controles de 12 a 24 horas.</li>
+          <li id="plan-incluye-ident" hidden>Identificar arañas e insectos por foto.</li>
+        </ul>
+        <h2 class="subtitulo">Siempre gratis, con o sin plan</h2>
+        <ul class="lista">
+          <li>Orientación por síntomas y nivel de urgencia.</li>
+          <li>Urgencias cercanas, llamar al 131 y la pantalla de emergencia.</li>
+          <li>Fichas de los animales de Chile y primeros cuidados.</li>
+        </ul>
+      </div>
+      <div class="tarjeta tarjeta--col" id="plan-estado" hidden>
+        <h2 class="subtitulo">Tu plan</h2>
+        <p class="texto-chico" id="plan-estado-texto"></p>
+        <div class="medidor-uso" aria-hidden="true"><span id="plan-barra"></span></div>
+      </div>
+      <p id="error-plan" class="error" role="alert" hidden></p>
+      <div class="acciones-col">
+        <button class="btn btn--primario btn--ancho" id="btn-plan-suscribir" type="button"><span data-icono="escudo"></span><span id="txt-plan-suscribir">Suscribirme</span></button>
+        <button class="btn btn--borde btn--ancho" id="btn-plan-cancelar" type="button" hidden>Cancelar la renovación</button>
+        <button class="btn btn--texto btn--ancho" id="btn-plan-olvidar" type="button" hidden>Quitar el plan de este teléfono</button>
+      </div>
+      <p class="legal">El plan es anónimo: no pedimos tu nombre ni tu correo, y no se asocia a tus casos de salud. El código del plan queda solo en este teléfono; si lo borras, no podemos recuperarlo. Lee los <a href="terminos.html#plan" target="_blank" rel="noopener">términos del plan</a>.</p>
+    </section>
+
+    <!-- ============ Resultado ============ -->
+    <section id="p-resultado" class="pantalla" hidden aria-labelledby="res-titulo">
+      <div class="nivel" id="res-tarjeta">
+        <span class="av-caja av-caja--nivel" id="res-guia"></span>
+        <div class="nivel__texto">
+          <p class="nivel__etiqueta">Mi recomendación</p>
+          <h1 class="nivel__titulo" id="res-titulo"></h1>
+          <p id="res-accion"></p>
+        </div>
+      </div>
+      <a class="btn btn--emergencia btn--ancho" id="res-llamar" href="tel:131" hidden><span data-icono="telefono"></span>Llamar al 131</a>
+
+      <div class="chat">
+        <div class="burbuja" id="res-mensaje"></div>
+        <div class="burbuja burbuja--suave" id="res-no-concluyente" hidden></div>
+        <div class="burbuja burbuja--plan" id="res-plan" hidden>
+          <p class="burbuja__titulo">¿Quieres que la IA revise tu foto?</p>
+          <p class="burbuja__texto">Con el Plan con IA (<span data-precio-plan></span> al mes) reviso tus fotos buscando señales de araña de rincón y comparo la evolución en los controles. Tu orientación de hoy ya es válida: no retrases la consulta.</p>
+          <button class="btn btn--borde btn--chico" type="button" data-ir-plan><span data-icono="escudo"></span>Ver Plan con IA</button>
+        </div>
+      </div>
+
+      <div class="tarjeta tarjeta--col cercanos">
+        <a class="btn btn--primario btn--ancho" id="btn-cercanos" href="https://www.google.com/maps/search/?api=1&amp;query=servicio%20de%20urgencia" target="_blank" rel="noopener noreferrer">
+          <span data-icono="pin"></span><span id="txt-cercanos">Ver urgencias cercanas</span>
+        </a>
+        <p class="mini mini--centro">Se abre el mapa de tu teléfono. Tu ubicación no se comparte con Rastreo de Picaduras.</p>
+      </div>
+
+      <div class="tarjeta tarjeta--col" id="bloque-comparacion" hidden>
+        <h2 class="subtitulo">Comparado con tu revisión anterior</h2>
+        <ul class="signos" id="res-comparacion"></ul>
+      </div>
+
+      <div class="tarjeta" id="bloque-causa" hidden>
+        <span class="av-caja av-caja--md" id="causa-avatar"></span>
+        <div class="causa__texto">
+          <p class="mini">Podría ser compatible con</p>
+          <p class="causa__nombre" id="causa-nombre"></p>
+          <div class="medidor" id="causa-medidor" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="mini" id="causa-prob"></p>
+        </div>
+      </div>
+
+      <div class="tarjeta tarjeta--col" id="bloque-otras" hidden>
+        <h2 class="subtitulo">Otras posibilidades</h2>
+        <ul class="otras" id="res-otras"></ul>
+      </div>
+
+      <div class="tarjeta tarjeta--col" id="bloque-hallazgos" hidden>
+        <h2 class="subtitulo">Lo que vi en tu foto</h2>
+        <ul class="lista" id="res-hallazgos"></ul>
+        <p class="nota" id="res-animal" hidden></p>
+      </div>
+
+      <div class="tarjeta tarjeta--col" id="bloque-loxosceles" hidden>
+        <h2 class="subtitulo">Señales de araña de rincón revisadas</h2>
+        <ul class="signos" id="res-loxosceles"></ul>
+        <p class="nota" id="res-loxosceles-comentario"></p>
+      </div>
+
+      <div class="tarjeta tarjeta--col">
+        <h2 class="subtitulo">Por qué te recomiendo esto</h2>
+        <ul class="lista" id="res-motivos"></ul>
+      </div>
+
+      <h2 class="subtitulo subtitulo--fuera">Mientras llegas</h2>
+      <ul class="misiones" id="res-cuidados"></ul>
+
+      <div class="tarjeta tarjeta--col">
+        <h2 class="subtitulo">Evita</h2>
+        <ul class="lista lista--no" id="res-no-hacer"></ul>
+      </div>
+
+      <div class="tarjeta tarjeta--col tarjeta--seguimiento" id="bloque-seguimiento" hidden>
+        <h2 class="subtitulo">Seguimiento en 12 a 24 horas</h2>
+        <p class="texto-chico">Vuelve con una foto nueva tomada <b>igual que la primera</b> (misma distancia y luz) y con la
+          marca de lápiz visible. Te diré si la lesión cambió. Si empeora antes, no esperes: consulta.</p>
+        <label class="check"><input type="checkbox" id="chk-recordar"><span>Guardar el acceso a este caso en este teléfono para hacer el seguimiento (se borra solo a las <span data-retencion>72</span> horas).</span></label>
+        <p class="nota" id="nota-recordar" hidden>Para retomar el seguimiento desde este teléfono, marca la casilla de arriba.</p>
+        <button class="btn btn--borde btn--ancho" id="btn-calendario" type="button"><span data-icono="calendario"></span>Agregar recordatorio al calendario</button>
+        <button class="btn btn--texto btn--ancho" id="btn-seguir-ahora" type="button">Hacer el seguimiento ahora</button>
+      </div>
+
+      <h2 class="subtitulo subtitulo--fuera">Contactos de ayuda</h2>
+      <ul class="contactos" id="res-contactos"></ul>
+
+      <div class="tarjeta tarjeta--col fuentes" id="bloque-fuentes" hidden>
+        <h2 class="subtitulo">Basado en</h2>
+        <ul class="lista" id="res-fuentes"></ul>
+        <a class="enlace-chico" href="como-funciona.html">¿Cómo se generó esta recomendación?</a>
+      </div>
+
+      <p class="legal" id="res-aviso"></p>
+      <div class="acciones-final">
+        <button class="btn btn--borde btn--ancho" id="btn-descargar" type="button"><span data-icono="flecha" class="abajo"></span>Descargar mis datos</button>
+        <button class="btn btn--borde btn--ancho" id="btn-borrar" type="button"><span data-icono="x"></span>Borrar mis datos ahora</button>
+        <button class="btn btn--texto btn--ancho" id="btn-nuevo" type="button">Revisar otra lesión</button>
+      </div>
+      <p id="msg-borrado" class="nota nota--centro" role="status" hidden>Tus fotos y datos fueron eliminados.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Rastreo de Picaduras orienta, no diagnostica. No es un dispositivo médico.</p>
+    <p class="pie__enlaces"><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos</a><a href="como-funciona.html">Cómo funciona</a></p>
+  </footer>
+</div>
+</body>
+</html>

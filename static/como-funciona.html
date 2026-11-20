@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cómo funciona la recomendación · Rastreo de Picaduras</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app doc">
+  <header class="marca">
+    <img class="marca__logo" src="icono.svg" alt="">
+    <div><p class="marca__titulo">Rastreo de Picaduras</p><p>Información sobre la recomendación automatizada</p></div>
+  </header>
+  <main>
+    <h1 class="titulo titulo--md">Cómo se genera tu recomendación</h1>
+    <p class="bajada">Te explicamos la lógica con la que funciona la app, para que sepas qué hay detrás de cada resultado.</p>
+
+    <section class="bloque">
+      <h2>1. Tus síntomas son la base</h2>
+      <p>Tus respuestas pasan por reglas fijas y públicas, construidas a partir de guías del Ministerio de Salud y de
+        publicaciones médicas chilenas. Por ejemplo:</p>
+      <ul class="lista">
+        <li>Dificultad para respirar, hinchazón de cara o desmayo: <b>emergencia, llamar al 131</b>.</li>
+        <li>Orina oscura o piel amarilla después de una picadura: <b>emergencia</b>. La guía del MINSAL los describe como
+          signos de la forma grave del cuadro por araña de rincón.</li>
+        <li>Haber visto una araña de rincón, una araña del trigo o un murciélago, o tener una mordedura de animal: <b>ir hoy a urgencia</b>.</li>
+        <li>Sin signos de alarma: <b>consultar a un médico para confirmar</b>. La app nunca dice que no es necesario consultar.</li>
+      </ul>
+    </section>
+
+    <section class="bloque">
+      <h2>2. La foto, solo si lo autorizas</h2>
+      <p>Si das tu permiso, una inteligencia artificial revisa la foto siguiendo un procedimiento fijo. Primero evalúa la
+        calidad de la imagen, luego describe lo que se ve y después revisa, uno por uno, siete signos asociados a la araña
+        de rincón. Solo considera bichos y animales que existen en Chile, además de otras causas comunes como moretones,
+        alergias o infecciones.</p>
+    </section>
+
+    <section class="bloque">
+      <h2>3. Se elige siempre lo más prudente</h2>
+      <ul class="lista">
+        <li>El nivel final es el <b>más alto</b> entre lo que indican tus síntomas y lo que muestra la foto.</li>
+        <li>La IA puede subir la urgencia, pero <b>nunca bajarla</b>.</li>
+        <li>Si la foto muestra cualquier signo compatible con araña de rincón, o si la IA no la puede descartar, la urgencia sube.</li>
+        <li>Si la foto no es clara, la IA no está disponible o elegiste no usarla, el resultado indica que no es
+          concluyente y recomienda consultar dentro de 24 horas como mínimo.</li>
+        <li>Nunca se indican medicamentos ni dosis. Si la IA llegara a mencionarlos, el sistema los elimina.</li>
+      </ul>
+    </section>
+
+    <section class="bloque">
+      <h2>4. Qué significa cada nivel</h2>
+      <ul class="lista">
+        <li><b>Emergencia:</b> llama al 131 o ve de inmediato a urgencia.</li>
+        <li><b>Acude hoy a urgencia:</b> un médico debe evaluarte el mismo día.</li>
+        <li><b>Consulta dentro de 24 horas:</b> pide atención pronto y vigila los cambios.</li>
+        <li><b>Consulta a un médico para confirmar:</b> no se ven señales de alarma, pero un profesional debe confirmarlo.</li>
+      </ul>
+    </section>
+
+    <section class="bloque">
+      <h2>5. Tus derechos frente a esta recomendación</h2>
+      <p>La recomendación es orientativa: no produce efectos jurídicos ni te obliga a nada. Puedes usar la app sin el
+        análisis con IA, pedirnos una explicación de tu resultado y borrar tu caso cuando quieras. Para hablar con un
+        profesional de la salud, llama a Salud Responde al <a href="tel:6003607777">600 360 7777</a>, que atiende las 24 horas.</p>
+    </section>
+
+    <section class="bloque">
+      <h2>6. Identificar un animal</h2>
+      <p>Si fotografías una araña o un insecto, la inteligencia artificial describe lo que ve y propone hasta tres especies
+        de un catálogo de fauna presente en Chile. Luego reglas fijas deciden qué mostrar: si no se puede descartar la
+        <b>araña de rincón</b>, siempre verás esa advertencia, aunque la especie más probable sea otra; lo mismo ocurre con
+        la araña del trigo, la vinchuca y el mosquito Aedes aegypti. Cuando dos especies son igual de probables, se muestra
+        primero la más peligrosa. Las fichas (cómo reconocerla, dónde vive, qué hacer y cómo prevenir) son textos fijos
+        basados en fuentes públicas, no los escribe la IA. La foto no se guarda.</p>
+    </section>
+
+    <section class="bloque">
+      <h2>7. Fuentes</h2>
+      <p>Cada regla y cada cuidado están vinculados a su fuente: la guía del MINSAL para la mordedura de araña de rincón
+        (2016), información del MINSAL sobre rabia en murciélagos, publicaciones de la Revista Médica de Chile y ARS Medica,
+        y la alerta sanitaria por Aedes aegypti publicada en el Diario Oficial (2026), entre otras. Cada resultado muestra
+        las fuentes que se usaron.</p>
+    </section>
+
+    <p class="nota nota--centro"><a href="/">Volver a la app</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></p>
+  </main>
+</div>
+</body>
+</html>

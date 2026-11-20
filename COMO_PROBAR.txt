@@ -1,0 +1,14 @@
+COMO PROBAR RASTREO DE PICADURAS EN TU COMPUTADOR (Windows)
+
+1. Doble clic en INICIAR.bat
+   - La primera vez instala lo necesario (unos minutos, necesita internet).
+   - Si dice que no encuentra Python, instala Python 3.12 desde python.org
+     (marca "Add python.exe to PATH") y vuelve a hacer doble clic.
+2. Se abre el navegador en http://localhost:8000
+   - Desde el celular: no funciona todavia (solo en este computador).
+3. Para cerrar la app, cierra la ventana negra.
+
+Sin claves de IA la app funciona igual: orienta con las respuestas de sintomas
+y muestra las fichas de animales. Para activar la identificacion gratis con
+Gemini, pega tu clave en el archivo .env, en la linea GEMINI_API_KEY=
+y vuelve a iniciar.

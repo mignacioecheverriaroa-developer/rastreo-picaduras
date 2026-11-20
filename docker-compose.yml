@@ -1,0 +1,34 @@
+# Producción en un servidor propio (VPS):  docker compose up -d --build
+# Pon delante un proxy con HTTPS (por ejemplo Caddy). Ver DEPLOY.md.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: rastreo
+      POSTGRES_USER: rastreo
+      POSTGRES_PASSWORD: ${RP_DB_PASSWORD:?Define RP_DB_PASSWORD en .env}
+    volumes:
+      - pgdatos:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rastreo -d rastreo"]
+      interval: 10s
+      retries: 5
+
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      RP_URL_DB: postgresql://rastreo:${RP_DB_PASSWORD}@db:5432/rastreo
+    ports:
+      - "127.0.0.1:8000:8000"   # solo accesible por el proxy HTTPS local
+    volumes:
+      - fotos:/datos
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdatos:
+  fotos:

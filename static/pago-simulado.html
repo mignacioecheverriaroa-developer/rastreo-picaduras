@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123B33">
+  <meta name="robots" content="noindex">
+  <title>Pago de prueba · Rastreo de Picaduras</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="app doc">
+  <header class="marca">
+    <img class="marca__logo" src="/icono.svg" alt="">
+    <div><p class="marca__titulo">Rastreo de Picaduras</p><p>Pago de prueba</p></div>
+  </header>
+  <main>
+    <p class="aviso-prueba">Esta es una página de PRUEBA. No se cobra nada ni se piden datos de tarjeta.</p>
+    <h1 class="titulo titulo--md">Plan con IA</h1>
+    <p class="bajada">Cuando la app esté en producción, aquí se abrirá el pago de Mercado Pago o Flow.</p>
+    <div class="tarjeta tarjeta--col plan-precio">
+      <p class="plan-precio__monto" id="pago-monto">—<small> al mes</small></p>
+    </div>
+    <p id="pago-error" class="error" role="alert" hidden></p>
+    <div class="acciones-col">
+      <button class="btn btn--primario btn--ancho" id="pago-aprobar" type="button">Simular pago aprobado</button>
+      <a class="btn btn--texto btn--ancho" href="/#plan">Cancelar y volver</a>
+    </div>
+  </main>
+</div>
+<script src="/pago-simulado.js" defer></script>
+</body>
+</html>
